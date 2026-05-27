@@ -35,12 +35,19 @@ class VendaResource extends Resource
                         Forms\Components\Select::make('acessorio_id')
                             ->relationship('acessorio', 'nome')
                             ->required(),
+                        
 
                         Forms\Components\TextInput::make('compatibilidade')
                             ->label('Compatibilidade (Modelo do celular/PC)')
                             ->required()
                             ->maxLength(150)
                             ->placeholder('Ex: iPhone 15 Pro, Samsung Galaxy S24'),
+
+                        Forms\Components\TextInput::make('tipos')
+                            ->label('Tipo de Aparelho Eletrônico')
+                            ->required()
+                            ->maxLength(150)
+                            ->placeholder('Ex: Computador/Telefone'),
 
                         Forms\Components\TextInput::make('cor')
                             ->label('Cor')
@@ -77,13 +84,13 @@ class VendaResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('acessorio.nome')
-                    ->label('Acessório')
+                Tables\Columns\TextColumn::make('compatibilidade')
+                    ->label('Compatibilidade')
                     ->searchable()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('compatibilidade')
-                    ->label('Compatibilidade')
+                Tables\Columns\TextColumn::make('tipos')
+                    ->label('Tipo de Aparelho Eletrônico')
                     ->searchable()
                     ->sortable(),
 

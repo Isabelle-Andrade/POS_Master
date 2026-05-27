@@ -13,6 +13,7 @@ class Venda extends Model
         'cor',
         'material',
         'garantia_estendida',
+        'tipos',
     ];
 
     // renomeado de produto() para acessorio()
